@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package calculator.v1;
+
+option go_package = "github.com/vdntruong/grpcgorust/gen/calculator/v1";
+
+import "calculator/v1/type.proto";
+
+service CalculatorService {
+  // unary
+  rpc Sum (SumRequest) returns (SumResponse);
+  // client streaming
+  rpc Average (stream AverageRequest) returns (AverageResponse);
+  // server streaming
+  rpc Decrease (DecreaseRequest) returns (stream DecreaseResponse);
+  // bidirectional streaming
+  rpc Echo(stream EchoRequest) returns (stream EchoResponse);
+}

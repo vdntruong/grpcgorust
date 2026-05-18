@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+package calculator.v1;
+
+option go_package = "github.com/vdntruong/grpcgorust/gen/calculator/v1";
+
+message SumRequest {
+  int64 a = 1;
+  int64 b = 2;
+}
+
+message SumResponse {
+  int64 result = 1;
+}
+
+message AverageRequest {
+  int64 number = 1;
+}
+
+message AverageResponse {
+  int64 result = 1;
+}
+
+message DecreaseRequest {
+  int64 number = 1;
+  int64 decrease_by = 2;
+}
+
+message DecreaseResponse {
+  int64 result = 1;
+}
+
+message EchoRequest {
+  string message = 1;
+}
+
+message EchoResponse {
+  string message = 1;
+}
