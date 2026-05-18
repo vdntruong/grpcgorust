@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"os"
 
+	"connectrpc.com/grpcreflect"
 	"github.com/vdntruong/grpcgorust/gen/calculator/v1/calculatorv1connect"
 )
 
@@ -44,6 +45,12 @@ func NewServer(ctx context.Context) *Server {
 	mux := http.NewServeMux()
 	path, handler := calculatorv1connect.NewCalculatorServiceHandler(&calculatorServiceServer{})
 	mux.Handle(path, handler)
+
+	reflector := grpcreflect.NewStaticReflector(
+		calculatorv1connect.CalculatorServiceName,
+	)
+	mux.Handle(grpcreflect.NewHandlerV1(reflector))
+	mux.Handle(grpcreflect.NewHandlerV1Alpha(reflector))
 
 	srv := &http.Server{
 		Addr:      addr,

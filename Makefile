@@ -14,4 +14,18 @@ genssl:
 	@chmod +x ssl/ssl.sh
 	@cd ssl/ && ./ssl.sh
 
-.PHONY: buflint bufbreaking bufgen genssl
+run:
+	@echo "Starting server..."
+	go run cmd/server/main.go
+
+runs:
+	@echo "Starting server with TLS..."
+	ENABLE_TLS=true go run cmd/server/main.go
+
+runc:
+	go run cmd/client/main.go
+
+runcs:
+	ENABLE_TLS=true go run cmd/client/main.go
+
+.PHONY: buflint bufbreaking bufgen genssl run runs runc runcs
